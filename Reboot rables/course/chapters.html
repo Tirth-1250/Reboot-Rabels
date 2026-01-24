@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapters | AI Learning Platform</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .chapter-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .chapter-card:hover {
+            background: rgba(176, 38, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .chapter-number {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .chapter-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .chapter-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .start-btn {
+            margin-top: 1rem;
+            align-self: flex-start;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar container">
+        <div class="nav-content">
+            <div class="logo">🚀 <span>Learn</span>AI</div>
+            <button class="btn btn-outline" onclick="window.location.href='../dashboard/dashboard.html'"
+                style="padding: 0.5rem 1rem; font-size: 0.9rem;">Dashboard</button>
+        </div>
+    </div>
+
+    <div class="container fade-in">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h1 id="subject-title">Loading Subject...</h1>
+            <p style="color: var(--text-muted);">Select a chapter to start learning.</p>
+        </div>
+
+        <div id="loading" class="flex-center flex-col" style="min-height: 300px;">
+            <div style="font-size: 3rem; margin-bottom: 1rem; animation: pulse 1.5s infinite;">📚</div>
+            <h3>Fetching NCERT Syllabus...</h3>
+            <p style="color: var(--text-muted);">AI is curating the official chapter list.</p>
+        </div>
+
+        <div id="chapters-list" class="chapter-grid hidden">
+            <!-- Content injected here -->
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const subject = urlParams.get('subject');
+            const prefs = JSON.parse(localStorage.getItem('userPreferences') || '{}');
+
+            if (!subject || !prefs.classLevel) {
+                alert('Invalid subject or profile. Redirecting to dashboard.');
+                window.location.href = '../dashboard/dashboard.html';
+                return;
+            }
+
+            document.getElementById('subject-title').textContent = `${subject} (Class ${prefs.classLevel})`;
+
+            // Check if we have cached chapters for this specific subject/class combo
+            const storageKey = `chapters_${prefs.classLevel}_${subject}`;
+            const cachedChapters = localStorage.getItem(storageKey);
+
+            if (cachedChapters) {
+                renderChapters(JSON.parse(cachedChapters), subject);
+            } else {
+                await fetchChapters(prefs.classLevel, subject, storageKey);
+            }
+        });
+
+        async function fetchChapters(classLevel, subject, storageKey) {
+            const contentEl = document.getElementById('chapters-list');
+            const loaderEl = document.getElementById('loading');
+
+            const prompt = `
+                List all chapters for Class ${classLevel} ${subject} according to the latest NCERT (India) syllabus.
+                Output strictly JSON format ONLY. 
+                Structure:
+                [
+                    { "number": 1, "title": "Chapter Name", "summary": "One sentence summary" }
+                ]
+            `;
+
+            try {
+                const jsonStr = await generateAIContent(prompt);
+                const cleanJson = jsonStr.replace(/```json/g, '').replace(/```/g, '').trim();
+                const chapters = JSON.parse(cleanJson);
+
+                localStorage.setItem(storageKey, JSON.stringify(chapters));
+                renderChapters(chapters, subject);
+            } catch (err) {
+                console.error('Error fetching chapters:', err);
+                loaderEl.innerHTML = '<p style="color: #ff4b4b;">Failed to load chapters. Please refresh.</p>';
+            } finally {
+                loaderEl.classList.add('hidden');
+                contentEl.classList.remove('hidden');
+            }
+        }
+
+        function renderChapters(chapters, subject) {
+            const container = document.getElementById('chapters-list');
+            const loaderEl = document.getElementById('loading');
+
+            loaderEl.classList.add('hidden');
+            container.classList.remove('hidden');
+            container.innerHTML = '';
+
+            chapters.forEach(chap => {
+                const card = document.createElement('div');
+                card.className = 'chapter-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="chapter-number">Chapter ${chap.number}</div>
+                        <div class="chapter-title">${chap.title}</div>
+                        <p class="chapter-desc">${chap.summary}</p>
+                    </div>
+                    <button class="btn btn-primary start-btn">Start Lesson &rarr;</button>
+                `;
+                card.onclick = () => {
+                    window.location.href = `../study/lesson.html?topic=${encodeURIComponent(chap.title)}&subject=${encodeURIComponent(subject)}`;
+                };
+                container.appendChild(card);
+            });
+        }
+    </script>
+    <style>
+        @keyframes pulse {
+            0% {
+                opacity: 0.6;
+                transform: scale(0.98);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.02);
+            }
+
+            100% {
+                opacity: 0.6;
+                transform: scale(0.98);
+            }
+        }
+    </style>
+</body>
+
+</html>
