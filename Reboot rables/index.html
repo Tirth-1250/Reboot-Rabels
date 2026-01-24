@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reboot Rables | Personalized Learning OS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Landing Page Specific Overrides */
+        :root {
+            --primary-glow: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        body {
+            background-color: #0f172a;
+            /* Dark background matching your theme */
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--primary-glow);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            line-height: 1.6;
+        }
+
+        /* Buttons */
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Feature Grid (Bento Style) */
+        .features {
+            padding: 5rem 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #6366f1;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: #818cf8;
+            margin-bottom: 1rem;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Reboot Rables.</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="course/chapters.html">Curriculum</a>
+            <a href="auth/login.html">Login</a>
+            <a href="auth/signup.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem; margin-left: 1.5rem;">Sign
+                Up</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Upgrade Your Brain.<br>Reboot Your Grades.</h1>
+            <p>The first personalized learning OS designed for the 10th & 12th grade sprint. AI-driven roadmaps,
+                real-time analytics, and zero fluff.</p>
+
+            <div class="cta-group">
+                <a href="dashboard/dashboard.html" class="btn btn-primary">
+                    Launch Dashboard <i class="fas fa-rocket"></i>
+                </a>
+                <a href="auth/signup.html" class="btn btn-secondary">
+                    Create Account
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="feature-card">
+            <i class="fas fa-brain feature-icon"></i>
+            <h3>AI Personalization</h3>
+            <p>Our algorithm adapts to your weak spots instantly. Failed a Calculus quiz? Your roadmap automatically
+                updates.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-chart-line feature-icon"></i>
+            <h3>Live Analytics</h3>
+            <p>Track your "Knowledge Velocity" and focus streaks. Don't just study hard, study smart with data.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-gamepad feature-icon"></i>
+            <h3>Gamified Logic</h3>
+            <p>Earn XP, unlock tiers, and compete on the leaderboard. Making 12th grade feel less like a chore.</p>
+        </div>
+    </section>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | AI Learning Platform</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div class="flex-center" style="min-height: 100vh;">
+        <div class="card fade-in" style="width: 100%; max-width: 400px;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="logo">🚀 <span>Learn</span>AI</div>
+                <h2 style="font-size: 1.5rem; margin-top: 1rem;">Create Account</h2>
+                <p style="color: var(--text-muted);">Start your personalized journey</p>
+            </div>
+
+            <form id="signup-form">
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="you@example.com">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" required placeholder="••••••••">
+                </div>
+
+                <div id="message" style="margin-bottom: 1rem; font-size: 0.9rem; text-align: center;"></div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                Already have an account? <a href="login.html" style="color: var(--primary);">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        const signupForm = document.getElementById('signup-form');
+        const messageEl = document.getElementById('message');
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (password !== confirmPassword) {
+                messageEl.textContent = 'Passwords do not match';
+                messageEl.style.color = '#ff4b4b';
+                return;
+            }
+
+            if (!window.supabaseClient) {
+                let errorMsg = 'Supabase not initialized.';
+                if (typeof createClient === 'undefined') {
+                    errorMsg += ' CDN script failed to load.';
+                } else {
+                    errorMsg += ' Check console for initialization errors.';
+                }
+                messageEl.textContent = errorMsg;
+                messageEl.style.color = '#ff4b4b';
+                console.error('Supabase Client Check Failed. Type of createClient:', typeof createClient);
+                return;
+            }
+
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Creating Account...';
+            btn.disabled = true;
+
+            try {
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email: email,
+                    password: password
+                });
+
+                if (error) {
+                    messageEl.textContent = error.message;
+                    messageEl.style.color = '#ff4b4b';
+                } else {
+                    messageEl.textContent = 'Success! Redirecting to setup...';
+                    messageEl.style.color = '#00d4ff';
+                    setTimeout(() => {
+                        window.location.href = '../onboarding/profile.html';
+                    }, 1500);
+                }
+            } catch (err) {
+                console.error(err);
+                messageEl.textContent = 'An unexpected error occurred';
+                messageEl.style.color = '#ff4b4b';
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
