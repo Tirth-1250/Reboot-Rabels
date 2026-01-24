@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Analytics | AI Learning Platform</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar container">
+        <div class="nav-content">
+            <div class="logo">🚀 <span>Stats</span></div>
+            <button class="btn btn-outline" onclick="window.location.href='../dashboard/dashboard.html'"
+                style="padding: 0.5rem 1rem; font-size: 0.9rem;">Back</button>
+        </div>
+    </div>
+
+    <div class="container fade-in">
+        <h1 style="margin-bottom: 2rem;">Your Progress</h1>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-num" id="total-xp">0</div>
+                <div class="stat-label">Total XP</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="hours-learned">12.5</div>
+                <div class="stat-label">Hours Learned</div>
+            </div>
+        </div>
+
+        <div class="flex" style="gap: 2rem; flex-wrap: wrap;">
+            <div class="chart-container" style="flex: 2; min-width: 300px;">
+                <h3 style="margin-bottom: 1.5rem;">Weekly Activity</h3>
+                <canvas id="activityChart"></canvas>
+            </div>
+            <div class="chart-container" style="flex: 1; min-width: 300px;">
+                <h3 style="margin-bottom: 1.5rem;">Skill Breakdown</h3>
+                <canvas id="skillChart"></canvas>
+            </div>
+        </div>
+
+        <!-- AI Analysis -->
+        <div class="card" style="margin-top: 2rem;">
+            <h3 style="margin-bottom: 1rem;">🤖 AI Performance Review</h3>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+                Based on your recent quiz results, you are showing strong retention in <strong>Core Concepts</strong>
+                but might need more practice with <strong>Advanced Applications</strong>.
+                I recommend reviewing your detailed notes from Week 1. You are consistently hitting your daily goals!
+            </p>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const xp = localStorage.getItem('userXP') || '0';
+            document.getElementById('total-xp').textContent = xp;
+
+            // Chart Config
+            Chart.defaults.color = '#a0a0a0';
+            Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+
+            // Activity Chart
+            const ctx1 = document.getElementById('activityChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'XP Gained',
+                        data: [120, 190, 30, 50, 200, 150, 280], // Mock data
+                        backgroundColor: '#b026ff',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Skill Chart
+            const ctx2 = document.getElementById('skillChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Theory', 'Practice', 'Quiz', 'Reading'],
+                    datasets: [{
+                        data: [30, 50, 10, 10], // Mock data
+                        backgroundColor: [
+                            '#b026ff',
+                            '#00d4ff',
+                            '#ff4b4b',
+                            '#ffb86c'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '70%'
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
